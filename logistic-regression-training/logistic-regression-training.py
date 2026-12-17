@@ -31,11 +31,11 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
         # n = _loss.shape[0]
         # loss = np.sum(_loss) / n
 
-        loss_der_w = (X.T @ err) / n
-        loss_der_b = np.mean(err)
+        # loss_der_w = (X.T @ err) / n
+        # loss_der_b = np.mean(err)
     
-        w -= (lr * loss_der_w)
-        b -= (lr * loss_der_b)
+        w -= (scale * (X.T @ err))
+        b -= (scale * err.sum())
 
         # print(f"Step: {step}, Loss: {loss} \n")
 
