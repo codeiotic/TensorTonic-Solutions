@@ -12,17 +12,18 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
     """
     # Write code here
     w = np.zeros(X.shape[1], dtype=float)
-    b = 0
+    b = 0.0
 
     for step in range(steps):
         z = X @ w + b
         p = _sigmoid(z)
         
-        _loss = (y * np.log(p)) + ((1 - y) * np.log(1 - p))
+        # _loss = -1.0 * (y * np.log(p)) + ((1 - y) * np.log(1 - p))
     
-        n = _loss.shape[0]
-        loss = np.sum(_loss) / n
-    
+        # n = _loss.shape[0]
+        # loss = np.sum(_loss) / n
+
+        n = y.shape[0]
         loss_der_w = (X.T @ (p - y)) / n
     
         loss_der_b = np.sum(p - y) / n
