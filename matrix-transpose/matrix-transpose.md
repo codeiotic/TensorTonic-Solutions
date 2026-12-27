@@ -160,19 +160,8 @@ This is an $n \times 1$ column vector times a $1 \times m$ row vector, giving an
 
 ---
 
-## Implementation Perspective
+## Why the original matrix matters
 
-Transposing a matrix in code is straightforward but has performance implications:
+Suppose each row records one student's scores across several exams. A transpose lets you inspect one exam at a time, while the original table still answers questions about individual students.
 
-**In-place vs. copy:**
-- For square matrices, you can swap elements across the diagonal in-place
-- For non-square matrices, you must create a new matrix with swapped dimensions
-
-**Memory layout:**
-- Row-major storage (C, NumPy default): elements of each row are contiguous
-- Transposing changes the access pattern
-- What was row-major becomes column-major in the transpose
-
-**View vs. copy in NumPy:**
-- NumPy's .T returns a view (no data copy), just changes how indices map to memory
-- This is very efficient but can cause subtle bugs if you modify the view
+A square table keeps the same shape after transposition, so shape alone cannot tell you whether the entries moved correctly. Compare a pair of unequal entries on opposite sides of the main diagonal. Each should take the other's position in the new table, while the original table stays intact.
