@@ -5,10 +5,17 @@ def mean_median_mode(x: list) -> dict:
     """
     Returns a dictionary with mean, median, and mode.
     """
+
     x = np.asarray(x)
-    freq = Counter(x)
+
+    mean = np.mean(x)
+    median = np.median(x)
+
+    v, c = np.unique(x, return_counts=True)
+    mode = v[np.argmax(c)]
+
     return {
-        "mean": x.mean(),
-        "median": np.median(x),
-        "mode": freq.most_common(1)[0][0],
+        "mean": mean,
+        "median": median,
+        "mode": mode,
     }

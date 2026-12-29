@@ -116,53 +116,11 @@ $$
 
 ---
 
-## The Mode
+## The mode and tied frequencies
 
-The mode is the value that appears most frequently:
+The **mode** identifies the most frequent observation. In the sample 8, 2, 8, 5, 2, both 8 and 2 appear twice, while 5 appears once. The distribution has two modes.
 
-**Properties:**
-- Can be used with categorical data
-- May not exist (if all values are unique)
-- May not be unique (multimodal distributions)
-- Not affected by outliers
-
----
-
-## Computing the Mode: Example 1
-
-**Data:** [4, 8, 6, 5, 3, 6, 7, 6, 9]
-
-**Count occurrences:**
-- 3 appears 1 time
-- 4 appears 1 time
-- 5 appears 1 time
-- 6 appears 3 times
-- 7 appears 1 time
-- 8 appears 1 time
-- 9 appears 1 time
-
-**Mode = 6** (appears most frequently)
-
----
-
-## Computing the Mode: No Mode
-
-**Data:** [4, 8, 6, 5, 3, 9, 7]
-
-Each value appears exactly once. There is **no mode** (or we say all values are modes).
-
----
-
-## Computing the Mode: Multiple Modes
-
-**Data:** [4, 8, 6, 5, 3, 6, 8, 9]
-
-**Count occurrences:**
-- 6 appears 2 times
-- 8 appears 2 times
-- All others appear 1 time
-
-**Modes = 6 and 8** (bimodal distribution)
+This exercise requires one number, so the smaller of the tied values wins. The result is 2 even though 8 appeared first. If every value appears once, all values tie and the smallest observation wins.
 
 ---
 
