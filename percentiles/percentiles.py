@@ -16,7 +16,7 @@ def percentiles(x: list, q: list) -> np.ndarray:
     u = np.ceil(r).astype(int)
     w = r - l
 
-    P = ((1 - w) * (x[l])) + (w * x[u])
+    P = ((1 - w) * (x[l])) + (w * x[u]) # fancy indexing ts
 
     return P
     
